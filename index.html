@@ -1,0 +1,735 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tower of Desire — Privacy Policy / Политика конфиденциальности</title>
+  <link rel="icon" type="image/jpeg" href="assets/icon.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #0b0713;
+      --bg-card: rgba(20, 12, 31, 0.84);
+      --bg-card-hover: rgba(28, 17, 42, 0.92);
+      --crimson: #dc2638;
+      --crimson-glow: rgba(220, 38, 56, 0.35);
+      --sakura: #ff8fab;
+      --sakura-soft: rgba(255, 143, 171, 0.16);
+      --ivory: #f6e7cb;
+      --text-main: #e8e0ee;
+      --text-muted: #aba0b8;
+      --border: rgba(220, 38, 56, 0.28);
+      --border-soft: rgba(255, 143, 171, 0.18);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      line-height: 1.7;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(ellipse 80% 50% at 50% -10%, rgba(185, 28, 46, 0.28), transparent 65%),
+        radial-gradient(ellipse 60% 40% at 90% 100%, rgba(255, 143, 171, 0.10), transparent 60%);
+    }
+
+    /* Animated Sakura Petals */
+    .petals {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .petal {
+      position: absolute;
+      top: -10%;
+      width: 12px;
+      height: 8px;
+      background: linear-gradient(135deg, #ffb3c6, #ff6b8b);
+      border-radius: 100% 0 100% 0;
+      opacity: 0.45;
+      filter: drop-shadow(0 0 4px rgba(255, 143, 171, 0.5));
+      animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+      0% {
+        transform: translate3d(0, -10vh, 0) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 0.5;
+      }
+      90% {
+        opacity: 0.4;
+      }
+      100% {
+        transform: translate3d(-120px, 110vh, 0) rotate(540deg);
+        opacity: 0;
+      }
+    }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(11, 7, 19, 0.78);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1.5px solid var(--crimson);
+      box-shadow: 0 0 12px var(--crimson-glow);
+      object-fit: cover;
+    }
+
+    .brand-title {
+      font-family: 'Cinzel', Georgia, serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      letter-spacing: 0.06em;
+      color: var(--ivory);
+      text-shadow: 0 2px 10px rgba(220, 38, 56, 0.45);
+    }
+
+    .lang-switcher {
+      display: inline-flex;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 4px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 6px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn:hover {
+      color: var(--ivory);
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(135deg, var(--crimson), #991b2b);
+      color: #fff;
+      box-shadow: 0 2px 12px var(--crimson-glow);
+    }
+
+    /* Hero Section */
+    .hero {
+      position: relative;
+      z-index: 2;
+      min-height: 340px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 56px 20px 44px;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: url('assets/hero.jpg') center center / cover no-repeat;
+      filter: brightness(0.42) saturate(1.15);
+      transform: scale(1.03);
+      z-index: -2;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(11, 7, 19, 0.55) 0%,
+        rgba(11, 7, 19, 0.35) 45%,
+        rgba(11, 7, 19, 0.96) 100%
+      );
+      z-index: -1;
+    }
+
+    .hero-content {
+      max-width: 760px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-logo {
+      display: block;
+      max-width: min(390px, 88vw);
+      height: auto;
+      margin-bottom: 16px;
+      filter: drop-shadow(0 8px 28px rgba(220, 38, 56, 0.45));
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 16px;
+      border-radius: 999px;
+      background: rgba(20, 12, 31, 0.78);
+      border: 1px solid var(--border-soft);
+      color: var(--sakura);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .hero-title {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: clamp(1.65rem, 4vw, 2.35rem);
+      color: var(--ivory);
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.75);
+    }
+
+    .hero-meta {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Main Content */
+    .container {
+      position: relative;
+      z-index: 2;
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 36px 20px 72px;
+    }
+
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .pill-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .pill-card strong {
+      color: var(--sakura);
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .pill-card span {
+      color: var(--text-main);
+      font-size: 0.93rem;
+    }
+
+    .policy-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px 28px;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .policy-card:hover {
+      border-color: rgba(255, 143, 171, 0.42);
+      background: var(--bg-card-hover);
+    }
+
+    .policy-card h2 {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 1.22rem;
+      color: var(--ivory);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .policy-card h2 .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, rgba(220, 38, 56, 0.3), rgba(255, 143, 171, 0.15));
+      border: 1px solid var(--border);
+      color: var(--sakura);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    .policy-card p {
+      color: var(--text-main);
+      margin-bottom: 10px;
+      font-size: 0.96rem;
+    }
+
+    .policy-card p:last-child {
+      margin-bottom: 0;
+    }
+
+    .policy-card ul {
+      margin: 10px 0 10px 20px;
+      color: var(--text-main);
+      font-size: 0.95rem;
+    }
+
+    .policy-card li {
+      margin-bottom: 6px;
+    }
+
+    .policy-card a {
+      color: var(--sakura);
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(255, 143, 171, 0.45);
+      transition: color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .policy-card a:hover {
+      color: var(--ivory);
+      border-bottom-color: var(--ivory);
+    }
+
+    .contact-box {
+      margin-top: 12px;
+      padding: 14px 18px;
+      border-radius: 12px;
+      background: rgba(220, 38, 56, 0.10);
+      border: 1px solid var(--border);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 600;
+      color: var(--ivory);
+    }
+
+    footer {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 26px 20px 38px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 0.86rem;
+      background: rgba(11, 7, 19, 0.85);
+    }
+
+    @media (max-width: 600px) {
+      .policy-card {
+        padding: 20px 18px;
+      }
+      .brand-title {
+        font-size: 0.92rem;
+      }
+      .lang-btn {
+        padding: 5px 10px;
+        font-size: 0.78rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="petals" id="petals" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#">
+        <img src="assets/icon.jpg" alt="Tower of Desire Icon" />
+        <span class="brand-title">TOWER OF DESIRE</span>
+      </a>
+      <div class="lang-switcher" role="group" aria-label="Language selector">
+        <button class="lang-btn active" data-lang="ru">RU</button>
+        <button class="lang-btn" data-lang="kz">KZ</button>
+        <button class="lang-btn" data-lang="en">EN</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <img class="hero-logo" src="assets/logo.png" alt="Tower of Desire" />
+      <div class="hero-badge" id="ui-badge">Официальный документ</div>
+      <h1 class="hero-title" id="ui-title">Политика конфиденциальности</h1>
+      <p class="hero-meta" id="ui-updated">Последнее обновление: 13 декабря 2026 г.</p>
+    </div>
+  </section>
+
+  <main class="container">
+    <div class="summary-strip" id="ui-summary"></div>
+    <div id="ui-sections"></div>
+  </main>
+
+  <footer>
+    <p id="ui-footer">© 2026 Tower of Desire. Все права защищены.</p>
+  </footer>
+
+  <script>
+    const CONTACT_EMAIL = 'yepandcontext@mail.ru';
+
+    const CONTENT = {
+      ru: {
+        htmlLang: 'ru',
+        docTitle: 'Tower of Desire — Политика конфиденциальности',
+        badge: 'Официальный документ',
+        title: 'Политика конфиденциальности',
+        updated: 'Последнее обновление: 13 декабря 2026 г.',
+        footer: '© 2026 Tower of Desire. Все права защищены.',
+        summary: [
+          { label: 'Локальное хранение', text: 'Прогресс, язык и громкость хранятся на устройстве' },
+          { label: 'Google AdMob (Android)', text: 'IP, идентификаторы, диагностика и события для рекламы, аналитики и антифрода' },
+          { label: 'Удаление данных', text: 'Очистите данные приложения в настройках устройства' }
+        ],
+        sections: [
+          {
+            title: 'Общие положения',
+            body: [
+              'Настоящая Политика конфиденциальности описывает, как игра <strong>Tower of Desire</strong> («Игра») обрабатывает данные пользователей.',
+              'Используя Игру, вы соглашаетесь с условиями данной Политики конфиденциальности.'
+            ]
+          },
+          {
+            title: 'Локальное хранение данных',
+            body: [
+              '<strong>Мы не требуем регистрации и не собираем ваши персональные данные напрямую.</strong>',
+              'Игровой прогресс, выбранный язык и настройки громкости хранятся исключительно локально на вашем устройстве.'
+            ]
+          },
+          {
+            title: 'Реклама и диагностика (Google AdMob)',
+            body: [
+              'На платформе <strong>Android</strong> в Игре используется сервис <strong>Google AdMob</strong>.',
+              'Google AdMob может автоматически передавать следующие данные для показа (в том числе тестовой) рекламы, аналитики и защиты от обмана (антифрода):'
+            ],
+            list: [
+              'IP-адрес устройства;',
+              'Рекламные и технические идентификаторы устройства;',
+              'Диагностические данные и сведения о работе приложения;',
+              'События взаимодействия с рекламой и приложением.'
+            ],
+            after: [
+              'Подробнее об обработке данных можно узнать в <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Политике конфиденциальности Google</a>.'
+            ]
+          },
+          {
+            title: 'Удаление сохранений и управление рекламой',
+            body: [
+              '<strong>Для удаления всех сохранений и настроек</strong> (прогресса, языка и громкости) просто очистите данные приложения <strong>Tower of Desire</strong> в настройках вашего устройства.',
+              'Вы также можете сбросить или удалить рекламный идентификатор в настройках Android: <em>Настройки → Google → Реклама</em>.'
+            ]
+          },
+          {
+            title: 'Конфиденциальность детей',
+            body: [
+              'Мы сознательно не собираем персональные данные детей младше 13 лет. Если у вас есть вопросы по этому поводу, свяжитесь с нами.'
+            ]
+          },
+          {
+            title: 'Изменения в Политике',
+            body: [
+              'Мы можем периодически обновлять данную Политику конфиденциальности. Актуальная версия всегда опубликована на этой странице.'
+            ]
+          },
+          {
+            title: 'Контакты',
+            body: [
+              'По всем вопросам, связанным с игрой <strong>Tower of Desire</strong> и конфиденциальностью, пишите нам:'
+            ],
+            contact: true
+          }
+        ]
+      },
+
+      kz: {
+        htmlLang: 'kk',
+        docTitle: 'Tower of Desire — Құпиялылық саясаты',
+        badge: 'Ресми құжат',
+        title: 'Құпиялылық саясаты',
+        updated: 'Соңғы жаңартылған күні: 2026 ж. 13 желтоқсан',
+        footer: '© 2026 Tower of Desire. Барлық құқықтар қорғалған.',
+        summary: [
+          { label: 'Жергілікті сақтау', text: 'Прогресс, тіл және дыбыс деңгейі құрылғыда сақталады' },
+          { label: 'Google AdMob (Android)', text: 'Жарнама, аналитика және алаяқтықтан қорғау үшін IP, идентификаторлар, диагностика және оқиғалар' },
+          { label: 'Деректерді өшіру', text: 'Құрылғы баптауларында қолданба деректерін тазалаңыз' }
+        ],
+        sections: [
+          {
+            title: 'Жалпы ережелер',
+            body: [
+              'Осы Құпиялылық саясаты <strong>Tower of Desire</strong> («Ойын») ойыны пайдаланушы деректерін қалай өңдейтінін түсіндіреді.',
+              'Ойынды пайдалану арқылы сіз осы Құпиялылық саясатының шарттарымен келісесіз.'
+            ]
+          },
+          {
+            title: 'Деректерді жергілікті сақтау',
+            body: [
+              '<strong>Біз тіркелуді талап етпейміз және жеке деректеріңізді тікелей жинамаймыз.</strong>',
+              'Ойын прогресі, таңдалған тіл және дыбыс деңгейі тек сіздің құрылғыңызда сақталады.'
+            ]
+          },
+          {
+            title: 'Жарнама және диагностика (Google AdMob)',
+            body: [
+              '<strong>Android</strong> платформасында ойын <strong>Google AdMob</strong> сервисін пайдаланады.',
+              'Google AdMob тестілік жарнаманы көрсету, аналитика жүргізу және алаяқтықтан қорғау мақсатында келесі деректерді жібере алады:'
+            ],
+            list: [
+              'Құрылғының IP-мекенжайы;',
+              'Құрылғының жарнамалық және техникалық идентификаторлары;',
+              'Диагностикалық деректер;',
+              'Жарнама және қолданба оқиғалары.'
+            ],
+            after: [
+              'Толығырақ ақпаратты <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google құпиялылық саясатынан</a> оқи аласыз.'
+            ]
+          },
+          {
+            title: 'Сақтауларды өшіру және жарнаманы басқару',
+            body: [
+              '<strong>Барлық сақтаулар мен баптауларды өшіру үшін</strong> құрылғы баптауларында <strong>Tower of Desire</strong> қолданбасының деректерін тазалаңыз.',
+              'Сондай-ақ Android баптауларында жарнамалық идентификаторды қалпына келтіруге немесе өшіруге болады: <em>Баптаулар → Google → Жарнама</em>.'
+            ]
+          },
+          {
+            title: 'Балалардың құпиялылығы',
+            body: [
+              'Біз 13 жасқа толмаған балалардың жеке деректерін саналы түрде жинамаймыз. Сұрақтарыңыз болса, бізбен байланысыңыз.'
+            ]
+          },
+          {
+            title: 'Саясаттағы өзгерістер',
+            body: [
+              'Біз осы Құпиялылық саясатын мезгіл-мезгіл жаңартып отыруымыз мүмкін. Өзекті нұсқасы әрқашан осы бетте орналасады.'
+            ]
+          },
+          {
+            title: 'Байланыс',
+            body: [
+              '<strong>Tower of Desire</strong> ойыны мен құпиялылық саясаты бойынша барлық сұрақтар үшін бізге жазыңыз:'
+            ],
+            contact: true
+          }
+        ]
+      },
+
+      en: {
+        htmlLang: 'en',
+        docTitle: 'Tower of Desire — Privacy Policy',
+        badge: 'Official Legal Notice',
+        title: 'Privacy Policy',
+        updated: 'Last Updated: December 13, 2026',
+        footer: '© 2026 Tower of Desire. All rights reserved.',
+        summary: [
+          { label: 'Local Storage', text: 'Progress, language, and volume are stored on your device' },
+          { label: 'Google AdMob (Android)', text: 'May transmit IP, identifiers, diagnostics, and events for test ads, analytics & fraud prevention' },
+          { label: 'Delete Data', text: 'Clear the app data in your device settings to remove saves & settings' }
+        ],
+        sections: [
+          {
+            title: 'Introduction',
+            body: [
+              'This Privacy Policy explains how <strong>Tower of Desire</strong> ("the Game") handles user data.',
+              'By playing the Game, you agree to the terms of this Privacy Policy.'
+            ]
+          },
+          {
+            title: 'Local Data Storage',
+            body: [
+              '<strong>We do not require registration and do not directly collect your personal information.</strong>',
+              'Game progress, language preference, and volume settings are stored exclusively locally on your device.'
+            ]
+          },
+          {
+            title: 'Advertising & Diagnostics (Google AdMob)',
+            body: [
+              'On <strong>Android</strong>, the Game uses <strong>Google AdMob</strong>.',
+              'Google AdMob may transmit the following data for serving ads (including test ads), analytics, and fraud prevention:'
+            ],
+            list: [
+              'Device IP address;',
+              'Device and advertising identifiers;',
+              'Diagnostic information;',
+              'Ad and app interaction events.'
+            ],
+            after: [
+              'For more information, please review the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>.'
+            ]
+          },
+          {
+            title: 'Deleting Saves & Ad Preferences',
+            body: [
+              '<strong>To delete all saved progress and settings</strong> (progress, language, and volume), simply clear the app data for <strong>Tower of Desire</strong> in your device settings.',
+              'You can also reset or delete your advertising ID in Android settings: <em>Settings → Google → Ads</em>.'
+            ]
+          },
+          {
+            title: 'Children’s Privacy',
+            body: [
+              'We do not knowingly collect personal information from children under 13. If you have any concerns, please contact us.'
+            ]
+          },
+          {
+            title: 'Changes to This Policy',
+            body: [
+              'We may update this Privacy Policy from time to time. The latest version is always available on this page.'
+            ]
+          },
+          {
+            title: 'Contact Us',
+            body: [
+              'If you have any questions regarding <strong>Tower of Desire</strong> or this Privacy Policy, please contact us at:'
+            ],
+            contact: true
+          }
+        ]
+      }
+    };
+
+    function render(lang) {
+      const data = CONTENT[lang] || CONTENT.ru;
+      document.documentElement.lang = data.htmlLang;
+      document.title = data.docTitle;
+      document.getElementById('ui-badge').textContent = data.badge;
+      document.getElementById('ui-title').textContent = data.title;
+      document.getElementById('ui-updated').textContent = data.updated;
+      document.getElementById('ui-footer').textContent = data.footer;
+
+      document.getElementById('ui-summary').innerHTML = data.summary
+        .map(item => `
+          <div class="pill-card">
+            <strong>${item.label}</strong>
+            <span>${item.text}</span>
+          </div>
+        `).join('');
+
+      document.getElementById('ui-sections').innerHTML = data.sections
+        .map((sec, idx) => {
+          const bodyHtml = (sec.body || []).map(p => `<p>${p}</p>`).join('');
+          const listHtml = sec.list
+            ? `<ul>${sec.list.map(li => `<li>${li}</li>`).join('')}</ul>`
+            : '';
+          const afterHtml = (sec.after || []).map(p => `<p>${p}</p>`).join('');
+          const contactHtml = sec.contact
+            ? `<div class="contact-box">✉ <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a></div>`
+            : '';
+          return `
+            <article class="policy-card">
+              <h2><span class="num">${idx + 1}</span>${sec.title}</h2>
+              ${bodyHtml}
+              ${listHtml}
+              ${afterHtml}
+              ${contactHtml}
+            </article>
+          `;
+        }).join('');
+
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === lang);
+      });
+
+      try {
+        localStorage.setItem('tod_privacy_lang', lang);
+      } catch (e) {}
+    }
+
+    // Language switcher events
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => render(btn.dataset.lang));
+    });
+
+    // Subtle sakura petals
+    const petalsEl = document.getElementById('petals');
+    for (let i = 0; i < 16; i++) {
+      const p = document.createElement('span');
+      p.className = 'petal';
+      p.style.left = (Math.random() * 110) + '%';
+      p.style.animationDuration = (9 + Math.random() * 10) + 's';
+      p.style.animationDelay = (-Math.random() * 16) + 's';
+      const scale = 0.65 + Math.random() * 0.8;
+      p.style.transform = `scale(${scale})`;
+      petalsEl.appendChild(p);
+    }
+
+    // Init language (saved -> browser -> ru)
+    let initLang = 'ru';
+    try {
+      const saved = localStorage.getItem('tod_privacy_lang');
+      if (saved && CONTENT[saved]) {
+        initLang = saved;
+      } else {
+        const nav = (navigator.language || '').toLowerCase();
+        if (nav.startsWith('kk') || nav.startsWith('kz')) initLang = 'kz';
+        else if (nav.startsWith('en')) initLang = 'en';
+      }
+    } catch (e) {}
+    render(initLang);
+  </script>
+</body>
+</html>
